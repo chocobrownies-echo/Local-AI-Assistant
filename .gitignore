@@ -1,0 +1,81 @@
+# =============== Unity generated ===============
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]auncher/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Rr]ecordings/
+
+# =============== Builds / packaged apps ===============
+*.apk
+*.aab
+*.unitypackage
+*.unityproject
+
+# =============== Project-generated build artifacts ===============
+/[Bb]ackups/
+/[Pp]rofiler[Cc]aptures/
+/[Gg]enerated[Aa]ssets/
+/[Mm]ap[Dd]ata/
+*.crash
+
+# Unity Android IL2CPP build-backup folders (generated, do NOT ship)
+*_[Bb]ackUp[Tt]his[Ff]older_[Bb]ut[Dd]ont[Ss]hip[Ii]t[Ww]ith[Yy]our[Gg]ame/
+
+# Unity auto-recovery scenes (transient editor crash recovery)
+/[Aa]ssets/[Rr]ecovery/
+/[Aa]ssets/_[Rr]ecovery/
+
+# =============== Visual Studio / Rider / other IDE ===============
+/[Ee]ditor [Ll]og/
+/[Ee]xported[Aa]ssets/
+/[Pp]ackages/manifest.json.orig
+.vs/
+.consulo/
+*.csproj
+*.unityproj
+*.sln
+*.slnx
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# =============== Unity GUI / plugin caches ===============
+/[Aa]ssets/AssetStoreTools*
+/[Aa]ssets/Plugins/Android/Gradle/
+/[Aa]ssets/Plugins/Android/AndroidManifest.xml
+/[Aa]ssets/Plugins/Android/LauncherMeta.xml
+/[Aa]ssets/Streamline*
+
+# =============== Agent / tooling scratch (dot-directories) ===============
+/.agents/
+/.utmp/
+/.zcode/
+/.unity-open-mcp/
+/.utmp*/
+/.vs/
+payload.json
+RoadDiagnostics.txt
+g.name
+
+# =============== OS junk ===============
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =============== Crashlytics / other ===============
+crashlytics-build.properties
+
+# =============== NOTE ===============
+# *.meta files are INTENTIONALLY NOT ignored — Unity needs them for asset
+# references. Never add *.meta to this file.

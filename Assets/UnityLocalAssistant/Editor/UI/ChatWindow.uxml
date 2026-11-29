@@ -1,0 +1,187 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
+    <ui:VisualElement name="assistant-root" class="assistant-root">
+        <!-- ===================== MAIN CHAT VIEW ===================== -->
+        <ui:VisualElement name="chat-view" class="chat-view">
+            <ui:VisualElement name="header" class="header">
+                <ui:Label name="title" text="Unity Local AI Assistant" />
+                <ui:VisualElement name="header-right" class="header-right">
+                    <ui:VisualElement name="project-pill" class="status-pill" tooltip="Read-only project awareness active (Phase 3)">
+                        <ui:VisualElement name="project-dot" class="status-dot ok" />
+                        <ui:Label name="project-label" text="Project: EastJavaRacing" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="status-pill" class="status-pill">
+                        <ui:VisualElement name="status-dot" class="status-dot" />
+                        <ui:Label name="status-label" text="Connecting…" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- ZCode-style compact model selector trigger + refresh + settings gear.
+                 Clicking the trigger opens the floating cascading popover overlay. -->
+            <ui:VisualElement name="selector-row" class="selector-row">
+                <ui:Button name="model-trigger" class="model-trigger" tooltip="Switch model / provider">
+                    <ui:Label name="trigger-icon" class="trigger-icon" text="◈" />
+                    <ui:Label name="trigger-provider" class="trigger-provider" text="Ollama" />
+                    <ui:VisualElement name="trigger-sep" class="trigger-sep" />
+                    <ui:Label name="trigger-model" class="trigger-model" text="…" />
+                    <ui:Label name="trigger-chevron" class="trigger-chevron" text="▾" />
+                </ui:Button>
+                <ui:Button name="refresh-button" text="↻" tooltip="Re-scan installed Ollama models" class="refresh-button" />
+                <ui:Button name="settings-gear" text="⚙" tooltip="Open Model settings (manage providers)" class="settings-gear" />
+            </ui:VisualElement>
+
+            <ui:Foldout name="proposal-panel" class="proposal-panel" text="Change proposals (0)" tooltip="In-memory change proposals — approval records intent only, nothing is written to disk in Stage 1">
+                <ui:Label name="proposal-note" text="Approval records intent only — nothing is written to disk (Stage 1)." class="proposal-note" />
+                <ui:ScrollView name="proposal-list" class="proposal-list" mode="Vertical" />
+                <ui:ScrollView name="proposal-diff" class="proposal-diff" mode="VerticalAndHorizontal" style="display: none;" />
+            </ui:Foldout>
+
+            <ui:ScrollView name="chat-history" class="chat-history" mode="Vertical" />
+
+            <ui:VisualElement name="composer" class="composer">
+                <ui:VisualElement name="quick-row" class="quick-row">
+                    <ui:Button name="quick-1" class="quick-chip" />
+                    <ui:Button name="quick-2" class="quick-chip" />
+                    <ui:Button name="quick-3" class="quick-chip" />
+                </ui:VisualElement>
+                <ui:VisualElement name="attachment-strip" class="attachment-strip" />
+                <ui:VisualElement name="input-row" class="input-row">
+                    <ui:Button name="attach-button" text="📎" class="attach-button" tooltip="Attach an image (file dialog or paste a screenshot with Ctrl+V) — vision models only" />
+                    <ui:TextField name="prompt-input" placeholder-value="Ask me anything about your project… (attach images with 📎 or Ctrl+V)" tooltip="Type a prompt and press Enter; 📎 or Ctrl+V attaches an image" class="prompt-input" />
+                    <ui:Button name="send-button" text="Send" class="send-button" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement name="footer" class="footer">
+                <ui:Button name="clear-button" text="Clear conversation" />
+                <ui:VisualElement name="busy-row" class="busy-row">
+                    <ui:VisualElement name="spinner" class="spinner" />
+                    <ui:Label name="busy-label" text="Thinking…" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- ============ FLOATING MODEL-SELECTOR POPOVER OVERLAY ============
+             Covers the whole window (absolute, transparent). The primary card
+             sits just under the trigger; the cascading provider submenu opens
+             to its right. Both are display:none until shown. -->
+        <ui:VisualElement name="popover-overlay" class="popover-overlay">
+            <ui:VisualElement name="model-popover" class="model-popover">
+                <ui:VisualElement name="popover-provider-row" class="popover-provider-row" tooltip="Click to list all providers">
+                    <ui:Label name="pp-icon" class="pp-icon" text="◈" />
+                    <ui:Label name="pp-name" class="pp-name" text="Ollama" />
+                    <ui:Label name="pp-badge" class="badge" text="API" />
+                    <ui:Label name="pp-chevron" class="pp-chevron" text="›" />
+                </ui:VisualElement>
+
+                <ui:Label name="popover-models-label" class="popover-section-label" text="Models" />
+                <ui:VisualElement name="popover-models-list" class="popover-models-list" />
+
+                <ui:VisualElement name="popover-effort" class="popover-effort">
+                    <ui:VisualElement name="effort-header" class="effort-header">
+                        <ui:Label name="effort-label" class="popover-section-label" text="Effort" />
+                        <ui:Label name="effort-level" class="effort-level" text="Medium" />
+                        <ui:Label name="effort-shortcut" class="badge-key" text="Ctrl+T" />
+                    </ui:VisualElement>
+                    <ui:SliderInt name="effort-slider" class="effort-slider" low-value="0" high-value="3" value="1" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement name="provider-submenu" class="provider-submenu">
+                <ui:VisualElement name="provider-submenu-list" class="provider-submenu-list" />
+                <ui:VisualElement name="provider-submenu-divider" class="provider-submenu-divider" />
+                <ui:Button name="provider-submenu-manage" text="Manage models" class="provider-submenu-manage" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- ===================== MODEL SETTINGS VIEW =====================
+             Two-pane split: fixed-width provider list (left) + provider
+             configuration card (right). Shown via "Manage models" / ⚙. -->
+        <ui:VisualElement name="settings-view" class="settings-view">
+            <ui:VisualElement name="settings-header" class="settings-header">
+                <ui:VisualElement name="settings-title-block" class="settings-title-block">
+                    <ui:Label name="settings-title" class="settings-title" text="Model settings" />
+                    <ui:Label name="settings-subtitle" class="settings-subtitle" text="Manage custom model providers. Once configured, they can be selected during chat." />
+                </ui:VisualElement>
+                <ui:VisualElement name="settings-actions" class="settings-actions">
+                    <ui:Button name="settings-refresh" text="↻" tooltip="Re-scan installed Ollama models" class="settings-refresh" />
+                    <ui:Button name="settings-add-provider" text="+ Add provider" class="settings-add-provider primary-button" />
+                    <ui:Button name="settings-back" text="← Back to Chat" class="settings-back" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement name="settings-body" class="settings-body">
+                <ui:VisualElement name="settings-sidebar" class="settings-sidebar">
+                    <ui:Label name="sidebar-local-header" class="sidebar-section" text="LOCAL / BUILT-IN" />
+                    <ui:VisualElement name="sidebar-local-list" class="sidebar-list" />
+                    <ui:Label name="sidebar-custom-header" class="sidebar-section" text="CUSTOM PROVIDERS" />
+                    <ui:VisualElement name="sidebar-custom-list" class="sidebar-list" />
+                </ui:VisualElement>
+
+                <ui:VisualElement name="settings-detail" class="settings-detail">
+                    <ui:VisualElement name="detail-card" class="detail-card">
+                        <ui:VisualElement name="detail-header" class="detail-header">
+                            <ui:Label name="detail-icon" class="detail-icon" text="◈" />
+                            <ui:TextField name="detail-name" class="detail-name" placeholder-value="Provider name" />
+                            <ui:VisualElement name="detail-right" class="detail-right">
+                                <ui:Toggle name="detail-enable" class="detail-enable" tooltip="Enable / disable this provider" />
+                                <ui:Button name="detail-menu" text="⋯" tooltip="Duplicate / Delete provider" class="detail-menu" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <ui:VisualElement name="detail-fields" class="detail-fields">
+                            <ui:Label name="field-baseurl-label" class="field-label" text="Base URL" />
+                            <ui:TextField name="base-url-field" class="base-url-field" placeholder-value="https://api.example.com/v1" />
+                            <ui:Label name="field-format-label" class="field-label" text="API format" />
+                            <uie:DropdownField name="format-dropdown" class="format-dropdown" />
+                            <ui:Label name="field-apikey-label" class="field-label" text="API key" />
+                            <ui:VisualElement name="apikey-row" class="apikey-row">
+                                <ui:TextField name="api-key-field" class="api-key-field" placeholder-value="Enter API key" />
+                                <ui:Button name="apikey-toggle" text="👁" tooltip="Show / hide API key" class="apikey-toggle" />
+                            </ui:VisualElement>
+                            <ui:Label name="apikey-note" class="apikey-note" text="Key is stored in EditorPrefs; an environment variable can override it. Hidden for Ollama." />
+
+                            <ui:Foldout name="budget-foldout" class="budget-foldout" text="Context &amp; budget" value="false">
+                                <ui:VisualElement class="budget-fields">
+                                    <ui:Label class="field-label" text="Tier" />
+                                    <uie:DropdownField name="budget-tier-dropdown" class="budget-tier-dropdown" />
+                                    <ui:Label class="budget-hint" text="Auto: cloud → Large, Ollama → from the model's parameter size (≥4B → Large). 0 in a field = tier default." />
+                                    <ui:VisualElement class="budget-row">
+                                        <ui:VisualElement class="budget-col">
+                                            <ui:Label class="field-label" text="Context (tokens)" />
+                                            <ui:IntegerField name="budget-num-ctx" class="budget-field" label-visible="false" />
+                                            <ui:Label class="field-label" text="Max answer (tokens)" />
+                                            <ui:IntegerField name="budget-num-predict" class="budget-field" label-visible="false" />
+                                        </ui:VisualElement>
+                                        <ui:VisualElement class="budget-col">
+                                            <ui:Label class="field-label" text="Tool loop (turns)" />
+                                            <ui:IntegerField name="budget-max-tool-turns" class="budget-field" label-visible="false" />
+                                            <ui:Label class="field-label" text="Result per tool (chars)" />
+                                            <ui:IntegerField name="budget-max-tool-result-chars" class="budget-field" label-visible="false" />
+                                        </ui:VisualElement>
+                                        <ui:VisualElement class="budget-col">
+                                            <ui:Label class="field-label" text="Retrieval (chars)" />
+                                            <ui:IntegerField name="budget-retrieval-chars" class="budget-field" label-visible="false" />
+                                        </ui:VisualElement>
+                                    </ui:VisualElement>
+                                    <ui:Label name="budget-effective-label" class="budget-effective" text="" />
+                                </ui:VisualElement>
+                            </ui:Foldout>
+                        </ui:VisualElement>
+
+                        <ui:VisualElement name="detail-models-header" class="detail-models-header">
+                            <ui:Label name="models-header-label" class="detail-section-label" text="Model list" />
+                            <ui:Button name="add-model-button" text="+ Add model" class="add-model-button" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="model-list-box" class="model-list-box" />
+
+                        <ui:VisualElement name="detail-footer" class="detail-footer">
+                            <ui:Button name="save-provider-button" text="Save Provider" class="save-provider-button primary-button" />
+                            <ui:Label name="detail-status" class="detail-status" text="" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

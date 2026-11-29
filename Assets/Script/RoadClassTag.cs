@@ -1,0 +1,1 @@
+public enum RoadClass { Primary, Regional, Village }

@@ -1,0 +1,27 @@
+{
+  "source": "DEMNAS (Badan Informasi Geospasial), ~8.3 m resolution",
+  "tiles": [
+    "DEMNAS_1507-61_v1.0.tif",
+    "DEMNAS_1507-62_v1.0.tif",
+    "DEMNAS_1507-63_v1.0.tif",
+    "DEMNAS_1507-64_v1.0.tif",
+    "DEMNAS_1508-31_v1.0.tif",
+    "DEMNAS_1508-32_v1.0.tif"
+  ],
+  "bbox_wgs84": {
+    "west": 112.04,
+    "east": 112.38,
+    "south": -8.36,
+    "north": -7.92
+  },
+  "unity_terrain_size_m": [
+    13000.0,
+    1800.0,
+    16000.0
+  ],
+  "heightmap_resolution": 1025,
+  "raw_format": "uint16 little-endian, row-major, row 0 = south",
+  "elevation_min_m": 0.0,
+  "elevation_max_m": 1650.3419189453125,
+  "note": "13x16 km game map. DEMNAS source is ~8.3 m; the Unity heightmap is resampled to 1025 for mobile performance."
+}
