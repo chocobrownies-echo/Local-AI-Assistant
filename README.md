@@ -55,7 +55,9 @@ See the plugin folder and `Docs/` for details.
 
 ### Optional — Local AI Assistant
 
-To use the in-editor assistant with local models, install [Ollama](https://ollama.com) and pull a model, then open the UnityLocalAssistant window in the Editor and connect.
+**Install as a package** (recommended): import `Local-AI-Assistant.unitypackage` into any Unity 6 project via **Assets → Import Package → Custom Package…** — then open **Window → Unity Local AI Assistant**. To regenerate the package inside a project that contains the plugin, use **Window → Unity Local AI Assistant Export Package** (outputs to the project root).
+
+To use the assistant with local models, install [Ollama](https://ollama.com) and pull a model, then open the UnityLocalAssistant window in the Editor and connect.
 
 ## Notes
 
